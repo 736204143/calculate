@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 计算器主体 -->
+    <div class="calculator" id="calculator">
+      <!-- 模式切换 -->
+      <div class="mode-switch">
+        <button class="mode-btn active" data-mode="standard">标准</button>
+        <button class="mode-btn" data-mode="scientific">科学</button>
+      </div>
+
+      <!-- 显示区 -->
+      <div class="display">
+        <div class="display-expression" id="displayExpression"></div>
+        <div class="display-result" id="displayResult">0</div>
+        <div class="display-error" id="displayError"></div>
+      </div>
+
+      <!-- 角度/弧度切换（科学模式） -->
+      <div class="angle-toggle hidden" id="angleToggle">
+        <button class="angle-btn active" data-angle="deg">DEG</button>
+        <button class="angle-btn" data-angle="rad">RAD</button>
+      </div>
+
+      <!-- 按钮面板 -->
+      <div class="buttons-container">
+        <!-- 科学函数按钮 -->
+        <div class="scientific-buttons hidden" id="scientificButtons">
+          <button class="btn btn-sci" data-action="function" data-value="sin">sin</button>
+          <button class="btn btn-sci" data-action="function" data-value="cos">cos</button>
+          <button class="btn btn-sci" data-action="function" data-value="tan">tan</button>
+          <button class="btn btn-sci" data-action="function" data-value="log">log</button>
+          <button class="btn btn-sci" data-action="function" data-value="ln">ln</button>
+          <button class="btn btn-sci" data-action="function" data-value="sqrt">√</button>
+          <button class="btn btn-sci" data-action="insert" data-value="^">x<sup>y</sup></button>
+          <button class="btn btn-sci" data-action="function" data-value="square">x²</button>
+          <button class="btn btn-sci" data-action="insert" data-value="!">n!</button>
+          <button class="btn btn-sci" data-action="insert" data-value="π">π</button>
+          <button class="btn btn-sci" data-action="insert" data-value="e">e</button>
+          <button class="btn btn-sci" data-action="insert" data-value="(">(</button>
+          <button class="btn btn-sci" data-action="insert" data-value=")">)</button>
+          <button class="btn btn-sci" data-action="insert" data-value="E">E</button>
+          <button class="btn btn-sci" data-action="function" data-value="inv">1/x</button>
+          <button class="btn btn-sci" data-action="function" data-value="abs">|x|</button>
+          <button class="btn btn-sci" data-action="function" data-value="exp">e<sup>x</sup></button>
+          <button class="btn btn-sci" data-action="function" data-value="pow10">10<sup>x</sup></button>
+          <button class="btn btn-sci" data-action="function" data-value="cuberoot">∛</button>
+          <button class="btn btn-sci" data-action="function" data-value="cube">x³</button>
+        </div>
+
+        <!-- 标准按钮 -->
+        <div class="standard-buttons">
+          <div class="button-row">
+            <button class="btn btn-func" data-action="clear">AC</button>
+            <button class="btn btn-func" data-action="toggle-sign">+/−</button>
+            <button class="btn btn-func" data-action="percent">%</button>
+            <button class="btn btn-op" data-action="operator" data-value="÷">÷</button>
+          </div>
+          <div class="button-row">
+            <button class="btn btn-num" data-action="number" data-value="7">7</button>
+            <button class="btn btn-num" data-action="number" data-value="8">8</button>
+            <button class="btn btn-num" data-action="number" data-value="9">9</button>
+            <button class="btn btn-op" data-action="operator" data-value="×">×</button>
+          </div>
+          <div class="button-row">
+            <button class="btn btn-num" data-action="number" data-value="4">4</button>
+            <button class="btn btn-num" data-action="number" data-value="5">5</button>
+            <button class="btn btn-num" data-action="number" data-value="6">6</button>
+            <button class="btn btn-op" data-action="operator" data-value="−">−</button>
+          </div>
+          <div class="button-row">
+            <button class="btn btn-num" data-action="number" data-value="1">1</button>
+            <button class="btn btn-num" data-action="number" data-value="2">2</button>
+            <button class="btn btn-num" data-action="number" data-value="3">3</button>
+            <button class="btn btn-op" data-action="operator" data-value="+">+</button>
+          </div>
+          <div class="button-row">
+            <button class="btn btn-num btn-wide" data-action="number" data-value="0">0</button>
+            <button class="btn btn-num" data-action="decimal">.</button>
+            <button class="btn btn-equal" data-action="equals">=</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 历史记录面板 -->
+    <div class="history-panel" id="historyPanel">
+      <div class="history-header">
+        <h3>历史记录</h3>
+        <button class="history-clear-btn" id="historyClearBtn" title="清除全部">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">暂无计算记录</div>
+      </div>
+    </div>
+
+    <!-- 移动端历史记录按钮 -->
+    <button class="history-toggle-btn" id="historyToggleBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16 14"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <script src="calculator.js"></script>
+</body>
+</html>
