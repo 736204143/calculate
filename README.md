@@ -198,4 +198,8 @@ edgeone-cli deploy --project calculate --dir . --type static
 
 **感谢使用现代计算器！** 🎉
 
+<<<<<<< HEAD
 *最后更新: 2026年3月22日*
+=======
+*最后更新: 2026年3月22日*
+>>>>>>> de71485ead49f1d677e4f1a5b9636cfd295151c3
